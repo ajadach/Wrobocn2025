@@ -15,9 +15,13 @@ class ExampleTestLib:
         | params_and_values | Alternating parameter names and values | "Full Name"    "Artur Ziolkowski" |
 
         *Return*
-        | Nothing | None |
+        | String | Done |
         """
         my_logger = MyLogger()
+        # import ipdb
+        # ipdb.stdout.update_stdout()
+        # ipdb.stdout.set_trace()
+
         lib_name = self.__class__.__name__
         for param, value in zip(params_and_values[::2], params_and_values[1::2]):
             kw_name =   "Do operation for {param} with value {value}".format(param=param, value=value)
@@ -26,7 +30,8 @@ class ExampleTestLib:
             try:
                 print("do you code")
                 my_logger.end_keyword(kw_name, lib_name, 'PASS')
-                return("Done")
+                
             except Exception as e:
                 my_logger.end_keyword(kw_name, lib_name, 'FAIL')
                 raise e
+        return("Done")
